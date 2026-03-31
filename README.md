@@ -23,23 +23,26 @@ Application web Flask démontrant le principe de **moindre privilège IAM** sur 
 Le compte de service `tp-iam-s3-service` dispose de la politique suivante :
 
 ```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": [
-        "s3:ListBucket",
-        "s3:GetObject",
-        "s3:PutObject"
-      ],
-      "Resource": [
-        "arn:aws:s3:::tp-iam-ynov-2026",
-        "arn:aws:s3:::tp-iam-ynov-2026/*"
-      ]
-    }
-  ]
-}
+{                                                                                                                             
+    "Version": "2012-10-17",                                                                                                    
+    "Statement": [                                                                                                              
+      {                                                                                                                         
+        "Effect": "Allow",                                                                                                      
+        "Action": [                                                                                                             
+          "s3:ListBucket"                                                                                                       
+        ],                                                                                                                      
+        "Resource": "arn:aws:s3:::YOUR_BUCKET"                                                                             
+      },                                                                                                                        
+      {           
+        "Effect": "Allow",                                                                                                      
+        "Action": [                                                                                                             
+          "s3:GetObject",                                                                                                       
+          "s3:PutObject"                                                                                                        
+        ],                                                                                                                      
+        "Resource": "arn:aws:s3:::YOUR_BUCKET/*"                                                                           
+      }                                                                                                                         
+    ]             
+  } 
 ```
 
 `s3:DeleteObject` est absent intentionnellement — toute suppression retourne `AccessDenied`.
@@ -65,6 +68,7 @@ docker compose up -d
 ```
 
 L'application est accessible sur `http://localhost:5001`.
+![alt text](image.png)
 
 ## Variables d'environnement
 
